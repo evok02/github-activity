@@ -52,3 +52,13 @@ type GitHubActivity struct {
 	Public    bool      `json:"public"`
 	CreatedAt time.Time `json:"created_at"`
 }
+
+type repo struct {
+	num map[Event]int
+}
+
+type stats map[string]repo
+
+func NewRepo() repo {
+	return repo{num: make(map[Event]int)}
+}
